@@ -12,11 +12,11 @@ function publicUrl(path: string) {
 export function person() {
   return {
     '@type': 'Person',
-    '@id': `${publicUrl('/')}#wren-calloway`,
+    '@id': `${publicUrl('/')}#author`,
     name: business.name,
-    jobTitle: business.jobTitle,
-    description: business.introduction,
-    homeLocation: { '@type': 'Place', name: business.location },
+    description: business.description,
+    ...(business.jobTitle ? { jobTitle: business.jobTitle } : {}),
+    ...(business.location ? { homeLocation: { '@type': 'Place', name: business.location } } : {}),
     sameAs: [],
     url: publicUrl('/'),
   };
@@ -35,7 +35,8 @@ export function bookStructuredData(book: Book) {
   return {
     '@context': context, '@type': 'Book', '@id': url, url,
     name: fullTitle(book), author: person(), datePublished: book.publicationDate, numberOfPages: book.pages,
-    description: book.logline, publisher: { '@type': 'Organization', name: book.publisher },
+    description: book.logline,
+    ...(book.publisher ? { publisher: { '@type': 'Organization', name: book.publisher } } : {}),
     workExample: book.formats.map(format => ({
       '@type': 'Book', name: fullTitle(book), bookFormat: `${context}/${formatTypes[format.format]}`,
       offers: {

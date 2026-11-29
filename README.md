@@ -76,7 +76,7 @@ The build validates IDs, dates, prices, availability and references with item-sp
 ### Home photograph
 
 The opening screen uses a matched pair of still-life photographs: `public/hero-light.webp` (morning
-light on paper) and `public/hero-dark.webp` (the same table at night). The theme toggle chooses one,
+light on paper) and `public/hero-dark.webp` (the same table at night). The header’s theme toggle chooses one,
 and only that file downloads. Keep both images 16:9 with the objects in the left 60% and clear table
 space on the right, where the headline sits on wide screens. When the featured book changes, replace
 both files together so the jacket in the photograph matches. The images are decorative; the hero copy

@@ -13,8 +13,6 @@ const nextConfig = {
   poweredByHeader: false,
   // Explicit allow-list of public values. JAMSTACKS_SITE is public even without a NEXT_PUBLIC_ prefix.
   env: {
-    NEXT_PUBLIC_SITE_NAME: site.name,
-    NEXT_PUBLIC_SITE_DESCRIPTION: site.description,
     NEXT_PUBLIC_SITE_DOMAIN: site.domain,
     NEXT_PUBLIC_SITE_TIME_ZONE: site.timeZone,
     NEXT_PUBLIC_SITE_URL: site.siteUrl,

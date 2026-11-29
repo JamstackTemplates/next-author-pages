@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { useDemoArtwork } from '../content/business';
 import { asset } from '../lib/paths';
 import { ProofMark } from './artwork';
 import { Tidelines } from './decor';
@@ -7,15 +8,13 @@ import { SiteLink } from './site-link';
 type Children = { children: ReactNode };
 type Action = Children & { href: string };
 
-// The opening photograph: an overhead still life of the new novel's hardback on a writing table with
-// its galley proofs, red pencil, a cut russet-apple bough, sea salt, sea glass and a grafting knife.
-// public/hero-light.webp is morning light on paper; public/hero-dark.webp is the same table at night
-// under a desk lamp. `.hero-photo` in app/tailwind.input.css swaps the pair with the theme toggle, so
-// only the active theme's photograph downloads. Decorative only: the copy carries every fact.
+// The proof-desk photos omit the printed author, publisher and title for personalized sites.
+// The stylesheet loads only the active theme's image.
 function Scene({ children }: Children) {
+  const photo = useDemoArtwork ? 'hero' : 'proof-desk';
   const style = {
-    '--hero-light': `url("${asset('/hero-light.webp')}")`,
-    '--hero-dark': `url("${asset('/hero-dark.webp')}")`,
+    '--hero-light': `url("${asset(`/${photo}-light.webp`)}")`,
+    '--hero-dark': `url("${asset(`/${photo}-dark.webp`)}")`,
   } as CSSProperties;
   return <section className="hero-stage">
     <div className="hero-photo" style={style} aria-hidden="true"/>
@@ -32,8 +31,8 @@ function DateLine({ children }: Children) {
   </p>;
 }
 
-function Heading({ children }: Children) {
-  return <h1 className="hero-title">{children}</h1>;
+function Heading({ headline }: { headline: string }) {
+  return <h1 className="hero-title" data-long={headline.length > 42 || undefined}><em>{headline}</em></h1>;
 }
 
 function Lead({ children }: Children) {

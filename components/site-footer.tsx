@@ -1,4 +1,3 @@
-import { DarkModeToggle } from 'jamstacks';
 import { business } from '../content/business';
 import { Icon } from './artwork';
 import { navigation } from './site-header';
@@ -17,9 +16,8 @@ export function SiteFooter() {
           {navigation.map(({ href, label }) => <SiteLink key={href} href={href}>{label}</SiteLink>)}
         </nav>
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5">
+      <div className="mt-8 border-t border-white/20 pt-5">
         <p className="text-sm text-[#C9C4B6]">Set in Brygada 1918 and Petrona. <span className="inline-block">Sample site — all names invented.</span></p>
-        <DarkModeToggle />
       </div>
     </div>
   </footer>;

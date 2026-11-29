@@ -15,7 +15,7 @@ import './tailwind.input.css';
 
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
-  description: site.description || business.introduction,
+  description: business.description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
 };
 

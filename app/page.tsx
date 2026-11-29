@@ -9,6 +9,7 @@ import { Hero } from '../components/hero';
 import { JsonLd } from '../components/json-ld';
 import { SectionTitle } from '../components/page-head';
 import { bookPath, booksByDate, leadBookId } from '../content/books';
+import { business, headline, introduction } from '../content/business';
 import { bios } from '../content/press';
 import { featuredReviews } from '../content/reviews';
 import { pageMetadata } from '../lib/metadata';
@@ -19,13 +20,19 @@ export const metadata = pageMetadata('/');
 export default function HomePage() {
   const book = booksByDate.find(book => book.id === leadBookId)!;
   const extract = `${bookPath(book.id)}#extract`;
+  const featuresBook = headline === book.title;
+  const biography = bios.find(bio => bio.heading === 'Medium') ?? bios[0];
   return <>
     <Hero>
-      <Hero.DateLine>{book.status === 'forthcoming' ? 'New novel' : 'Now in print'} · <time dateTime={book.publicationDate}>{publicationDate(book)}</time></Hero.DateLine>
-      <Hero.Heading><em>{book.title}</em></Hero.Heading>
-      <Hero.Lead>A storm takes the sea wall, an orchard survives, and a mother and daughter have one winter to graft what is left.</Hero.Lead>
+      {featuresBook
+        ? <Hero.DateLine>{book.status === 'forthcoming' ? 'New novel' : 'Now in print'} · <time dateTime={book.publicationDate}>{publicationDate(book)}</time></Hero.DateLine>
+        : business.jobTitle && <Hero.DateLine>{business.jobTitle}</Hero.DateLine>}
+      <Hero.Heading headline={headline}/>
+      <Hero.Lead>{introduction}</Hero.Lead>
       <Hero.Actions>
-        {book.extract && <Hero.Primary href={extract}>Read the opening pages</Hero.Primary>}
+        {featuresBook && book.extract
+          ? <Hero.Primary href={extract}>Read the opening pages</Hero.Primary>
+          : <Hero.Primary href="/books/">Browse the books</Hero.Primary>}
         <Hero.Secondary href="/events/">See upcoming events</Hero.Secondary>
       </Hero.Actions>
     </Hero>
@@ -66,9 +73,9 @@ export default function HomePage() {
 
     <div className="wrap"><Divider/></div>
     <AuthorSplit>
-      <SectionTitle mark="spelling">About Wren</SectionTitle>
+      <SectionTitle mark="spelling">About {business.name}</SectionTitle>
       <p className="drop-cap mt-5 max-w-(--measure) md:max-w-none md:columns-2 md:gap-8 md:[column-rule:1px_solid_var(--rule)]">
-        <BookText>{bios.medium}</BookText>
+        <BookText>{biography.text}</BookText>
       </p>
       <div className="mt-2"><MarginLink href="/media-kit/">Press and programmers: the media kit</MarginLink></div>
     </AuthorSplit>

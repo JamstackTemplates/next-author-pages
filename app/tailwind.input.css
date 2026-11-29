@@ -131,7 +131,7 @@
 .slug-inner { border-bottom: 1px solid var(--rule); }
 .slug-inner::before, .slug-inner::after { top: auto; bottom: -.27rem; rotate: 45deg; width: .52rem; height: .52rem; border-width: 0 0 1px 1px; }
 .slug-inner::after { bottom: -.27rem; }
-.wordmark { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1 var(--font-display); letter-spacing: -.065em; }
+.wordmark { min-width: 0; overflow-wrap: anywhere; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1 var(--font-display); letter-spacing: -.065em; }
 .wordmark:hover { text-decoration: none; color: var(--pencil); }
 .site-nav { font: .91rem/1.2 var(--font-note); text-transform: uppercase; letter-spacing: .065em; }
 .site-nav a { position: relative; padding-block: .65rem; }
@@ -144,12 +144,13 @@
 .contents-nav nav a { display: flex; align-items: center; gap: .65rem; }
 .contents-nav nav a::before { content: ''; order: 1; flex: 1; border-bottom: 1px dotted var(--rule); }
 .contents-nav nav a[aria-current]::after { position: static; margin-right: .25rem; }
-.press-footer { color: #F4F2EC; background: var(--carbon) var(--grain); --jamstacks-toggle-color: #F4F2EC; --jamstacks-toggle-dark-color: #F4F2EC; --jamstacks-toggle-background: #292C34; --jamstacks-toggle-dark-background: #292C34; --jamstacks-toggle-border: #696B72; --jamstacks-toggle-focus-color: #F07B6E; --pencil: #F07B6E; }
+.press-footer { color: #F4F2EC; background: var(--carbon) var(--grain); --pencil: #F07B6E; }
 .press-footer .eyebrow { color: #C9C4B6; }
 .press-footer .text-link { color: inherit; }
 
 .jacket { width: 100%; filter: drop-shadow(1px 4px 1px #0005) drop-shadow(5px 12px 10px #0003); }
-.hero-title { font-size: clamp(4.1rem, 7.75vw, 8.1rem); letter-spacing: -.083em; line-height: .86; text-wrap: initial; }
+.hero-title { font-size: clamp(4.1rem, 7.75vw, 8.1rem); letter-spacing: -.083em; line-height: .86; overflow-wrap: anywhere; text-wrap: initial; }
+.hero-title[data-long] { font-size: clamp(2.6rem, 5.5vw, 5.6rem); line-height: .97; }
 .hero-rule { display: flex; align-items: center; gap: .7rem; color: var(--pencil); }
 .hero-rule::after { content: ''; width: 3.3rem; border-bottom: 1px solid var(--rule); }
 .hero-rule .proof-mark { width: 1.55rem; }

@@ -1,12 +1,23 @@
-// Public author identity. Update site.config.json when renaming the site.
+import config from '../site.config.json' with { type: 'json' };
+
+// The Jamstacks setup form rewrites these literals.
+export const headline: string = "The Salt Orchard";
+export const introduction = "A storm takes the sea wall, an orchard survives, and a mother and daughter have one winter to graft what is left.";
+export const publicEmail = "letters@next-author-pages.jamstacks.net";
+export const authorLocation: string = "Edinburgh, Scotland";
+export const authorOccupation: string = "Novelist and essayist";
+export const publisherName: string = "Lantern Row Press";
+export const literaryAgent: string = "Imogen Hartley, Harrow & Finch Literary";
+export const useDemoArtwork: boolean = true;
+
 export const business = {
-  name: 'Wren Calloway',
-  jobTitle: 'Novelist and essayist',
-  introduction: 'Wren Calloway is an Edinburgh novelist. Books, reviews, readings and a media kit for press and festival programmers.',
-  location: 'Edinburgh, Scotland',
-  email: 'letters@next-author-pages.jamstacks.net',
-  phone: '',
-  publisher: 'Lantern Row Press',
+  name: config.name,
+  description: config.description,
+  jobTitle: authorOccupation,
+  location: authorLocation,
+  email: publicEmail,
+  publisher: publisherName,
+  agent: literaryAgent,
   enquiries: {
     usefulToInclude: [
       'Your name and organisation',
