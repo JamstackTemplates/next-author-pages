@@ -11,7 +11,7 @@ export function pageMetadata(path: string, title?: string, description = busines
     : { file: 'proof-desk-light.webp', width: 1376, height: 768, alt: 'An illustrated book and manuscript on a proof desk' };
   const images = site.url ? [{ url: `${site.url}/${image.file}`, width: image.width, height: image.height, alt: image.alt }] : undefined;
   return {
-    title,
+    title: title ?? { absolute: business.name },
     description,
     alternates: { canonical: url },
     openGraph: { type: 'website', siteName: business.name, title: socialTitle, description, url, images },

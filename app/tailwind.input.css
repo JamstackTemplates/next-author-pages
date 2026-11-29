@@ -150,7 +150,7 @@
 
 .jacket { width: 100%; filter: drop-shadow(1px 4px 1px #0005) drop-shadow(5px 12px 10px #0003); }
 .hero-title { font-size: clamp(4.1rem, 7.75vw, 8.1rem); letter-spacing: -.083em; line-height: .86; overflow-wrap: anywhere; text-wrap: initial; }
-.hero-title[data-long] { font-size: clamp(2.6rem, 5.5vw, 5.6rem); line-height: .97; }
+.hero-title[data-long] { font-size: clamp(2.6rem, 4.7vw, 4.5rem); line-height: .97; text-wrap: balance; }
 .hero-rule { display: flex; align-items: center; gap: .7rem; color: var(--pencil); }
 .hero-rule::after { content: ''; width: 3.3rem; border-bottom: 1px solid var(--rule); }
 .hero-rule .proof-mark { width: 1.55rem; }
@@ -264,7 +264,7 @@
 @media (min-width: 640px) { .hero-photo { aspect-ratio: 16 / 10; } }
 @media (min-width: 1024px) {
   .hero-stage { display: grid; align-items: center; min-height: clamp(36rem, 49vw, 50rem); padding-block: 2.5rem 5rem; }
-  .hero-photo { position: absolute; z-index: -1; inset: 0 auto 0 0; width: auto; height: 100%; aspect-ratio: 16 / 9; background-position: left center; mask-image: linear-gradient(to right, #000 56%, transparent 93%), linear-gradient(to bottom, #000 76%, transparent 99%); }
+  .hero-photo { position: absolute; z-index: -1; inset: 0 auto 0 0; width: auto; max-width: 100%; height: 100%; aspect-ratio: 16 / 9; background-position: left center; mask-image: linear-gradient(to right, #000 56%, transparent 93%), linear-gradient(to bottom, #000 76%, transparent 99%); }
   .hero-copy { margin-top: 0; }
   .hero-copy::before { content: ''; position: absolute; z-index: -1; inset: -4rem -3rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 78%, transparent), transparent); }
   .hero-tides { top: 0; height: 100%; width: 62%; mask-image: radial-gradient(ellipse at 65% 50%, #000 30%, transparent 70%); }

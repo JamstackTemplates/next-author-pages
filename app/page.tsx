@@ -37,7 +37,7 @@ export default function HomePage() {
       </Hero.Actions>
     </Hero>
 
-    {book.extract && <GalleySection>
+    {featuresBook && book.extract && <GalleySection>
       <GalleyMargin>
         <SectionTitle mark="paragraph">From the galley</SectionTitle>
         <p className="eyebrow mt-3 md:ml-14">Chapter one</p>
