@@ -1,7 +1,7 @@
 import type { AuthorEvent } from '../content/events.ts';
 import { site } from './site.ts';
 
-export const eventZone = site.timeZone || 'Europe/London';
+export const eventZone = site.timeZone || 'UTC';
 
 const offsetFormatters = new Map<string, Intl.DateTimeFormat>();
 

@@ -32,11 +32,11 @@ local worker ports.
 
 | File | What to edit |
 | --- | --- |
-| `app/page.tsx` | Home headline composition, hero lead and actions, and section labels |
+| `app/page.tsx` | Home hero actions and section labels |
 | `app/books/page.tsx` and `app/books/[id]/page.tsx` | Bibliography and book-page headings, links and status wording |
 | `app/events/page.tsx` and `app/praise/page.tsx` | Introductions, filter labels and empty states |
 | `app/media-kit/page.tsx` and `app/contact/page.tsx` | Section labels, contact instructions and subject suggestions |
-| `content/business.ts` | Public author name, location, publisher, email and enquiry checklist |
+| `content/business.ts` | Home headline and introduction, location, occupation, publisher, agent, email and enquiry checklist |
 | `content/books.ts` | Book IDs, publication dates and statuses, prices, extracts, jackets and retailers |
 | `content/events.ts` | Local start and end times, event kind, venue, town, access and ticket notes |
 | `content/reviews.ts` | Clipping text, attribution, book references, dates and featured flags |
@@ -46,15 +46,19 @@ local worker ports.
 | `site.config.json` | Provisioned public name, metadata description, domain, time zone and Jamstacks settings |
 | `app/sitemap.ts`, `lib/metadata.ts`, `lib/structured-data.ts` | Public route list, social metadata and content-derived schema |
 
-Page-specific text lives in the route files, for example the text inside `<Hero.Lead>` in
-`app/page.tsx`. Change names and descriptions in both `content/business.ts` and `site.config.json`.
-When personalising the gallery sample, replace `app/icon.svg` and `public/og.png` to match.
+Change the public author name and site description in `site.config.json`. Jamstacks setup fills
+those values and the literals in `content/business.ts`. Update the headline alongside the featured
+book's title if you want the hero to show that book's release date and link to its extract.
+The generated site uses the site description as its initial biography. Edit `content/press.ts`
+to add more biography copy. Edit the example books, reviews and events in their respective
+`content/` files.
 
 ### Add an event or review
 
 - In `content/events.ts`, copy an event and give it a new lowercase hyphenated `id`. Set `start`
   and `end` in local `YYYY-MM-DDTHH:MM` format using the configured zone, initially
-  `Europe/London`. Both times must be on the same date, with the end after the start. Use a wall
+  `Europe/London` for the gallery demo. With the time zone cleared, events use UTC. Both times must
+  be on the same date, with the end after the start. Use a wall
   time that occurs once on clock-change days. Use a matching `bookId` when the event features a book.
   The browser moves an event to the Archive at its end minute, refreshes each minute, and shows
   the next three events on Home and all upcoming appearances for each book.
@@ -75,12 +79,11 @@ The build validates IDs, dates, prices, availability and references with item-sp
 
 ### Home photograph
 
-The opening screen uses a matched pair of still-life photographs: `public/hero-light.webp` (morning
-light on paper) and `public/hero-dark.webp` (the same table at night). The header’s theme toggle chooses one,
-and only that file downloads. Keep both images 16:9 with the objects in the left 60% and clear table
-space on the right, where the headline sits on wide screens. When the featured book changes, replace
-both files together so the jacket in the photograph matches. The images are decorative; the hero copy
-in `app/page.tsx` carries the title, date and actions.
+The gallery demo uses `public/hero-light.webp` and `public/hero-dark.webp`, which show the printed
+demo book jacket. Personalized sites use `public/proof-desk-light.webp` and
+`public/proof-desk-dark.webp`. The header’s theme toggle selects which image to load. Keep both
+images 16:9 with the objects in the left 60% and clear table space on the right for the headline.
+The light proof-desk photograph also supplies the personalized site's social card.
 
 ### Artwork and media downloads
 

@@ -24,7 +24,7 @@ export function Galley({ book, complete = false, children }: { book: Book; compl
   if (!book.extract?.length) return null;
   const preview = book.extract.slice(0, 12);
   return <ProofReveal className="galley-sheet crop-frame">
-    <p className="galley-slug eyebrow px-4 pt-3 pb-2 sm:px-6">Galley 1 · {book.title} · {business.name.split(' ').at(-1)} · {book.publisher.replace(/ Press$/, '')}</p>
+    <p className="galley-slug eyebrow px-4 pt-3 pb-2 sm:px-6">{['Galley 1', book.title, business.name, book.publisher.replace(/ Press$/, '')].filter(Boolean).join(' · ')}</p>
     <div className="py-4 pr-8 pl-8 sm:py-6 sm:pr-16 sm:pl-14">
       <div className="relative max-w-(--measure)">
         <ol className="galley-lines" role="list">

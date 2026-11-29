@@ -2,20 +2,24 @@ import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { books, leadBookId } from '../content/books.ts';
-import { business } from '../content/business.ts';
+import { business, headline, introduction } from '../content/business.ts';
 import { events } from '../content/events.ts';
 import { downloads } from '../content/press.ts';
 import { reviews } from '../content/reviews.ts';
 import { validateBooks, validateDownloads, validateEvents, validateReviews } from '../content/validate.ts';
+import { eventZone } from '../lib/event-time.ts';
 import { bookStructuredData, eventStructuredData, jsonLd, personStructuredData } from '../lib/structured-data.ts';
+import config from '../site.config.json' with { type: 'json' };
 
 const samplePublicationClock = '2026-11-26';
-const zone = 'Europe/London';
+const zone = config.timeZone || eventZone;
 
 test('the author collections have valid fields, unique slugs and existing references', () => {
-  for (const key of ['name', 'jobTitle', 'introduction', 'location', 'email'] as const) {
+  for (const key of ['name', 'description', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
+  assert.ok(headline.trim(), 'home.headline: required');
+  assert.ok(introduction.trim(), 'home.introduction: required');
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.usefulToInclude.length && business.enquiries.usefulToInclude.every(tip => tip.trim()));
   const bookIds = validateBooks(books);
@@ -59,9 +63,10 @@ test('frequent content mistakes identify the exact book, review, event or downlo
 test('Person, Book and Event schema is derived from the same site content', () => {
   const author = personStructuredData();
   assert.equal(author['@type'], 'Person');
-  assert.equal(author.name, business.name);
-  assert.equal(author.jobTitle, business.jobTitle);
-  assert.equal(author.homeLocation.name, business.location);
+  assert.equal(author.name, config.name);
+  assert.equal(author.description, config.description);
+  assert.equal(author.jobTitle, business.jobTitle || undefined);
+  assert.equal(author.homeLocation?.name, business.location || undefined);
   assert.deepEqual(author.sameAs, []);
 
   const book = books.find(book => book.id === leadBookId)!;
@@ -69,6 +74,7 @@ test('Person, Book and Event schema is derived from the same site content', () =
   const editions = bookStructuredData({ ...book, status: 'forthcoming' });
   assert.equal(editions.author['@id'], author['@id']);
   assert.equal(editions['@type'], 'Book');
+  assert.equal(editions.publisher?.name, book.publisher || undefined);
   assert.equal(editions.workExample.length, book.formats.length);
   for (const [index, format] of book.formats.entries()) {
     const edition = editions.workExample[index];
@@ -99,10 +105,13 @@ test('inline JSON-LD escapes closing script content without changing values', ()
   assert.deepEqual(JSON.parse(encoded), value);
 });
 
-test('the home photograph ships as a light and dark pair', () => {
-  for (const theme of ['light', 'dark']) {
-    const file = new URL(`../public/hero-${theme}.webp`, import.meta.url);
-    assert.ok(existsSync(file), `public/hero-${theme}.webp: required by components/hero.tsx`);
-    assert.ok(statSync(file).size < 600_000, `public/hero-${theme}.webp: keep under 600 KB for the first screen`);
+test('the demo and personalized home photographs each ship as a light and dark pair', () => {
+  for (const photo of ['hero', 'proof-desk']) {
+    for (const theme of ['light', 'dark']) {
+      const path = `public/${photo}-${theme}.webp`;
+      const file = new URL(`../${path}`, import.meta.url);
+      assert.ok(existsSync(file), `${path}: required by components/hero.tsx`);
+      assert.ok(statSync(file).size < 600_000, `${path}: keep under 600 KB for the first screen`);
+    }
   }
 });

@@ -1,11 +1,12 @@
 import { AllEvents, schedule } from '../../components/event-itinerary';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { eventZone } from '../../lib/event-time';
 import { pageMetadata } from '../../lib/metadata';
 import { timeZoneLabel } from '../../lib/time-zone';
 
-export const metadata = pageMetadata('/events/', 'Events', 'Find Wren Calloway’s readings, festival appearances, workshops and online conversations.');
+export const metadata = pageMetadata('/events/', 'Events', `Find readings, festival appearances, workshops and online conversations with ${business.name}.`);
 
 export default function EventsPage() {
   const years = [...new Set(schedule.map(event => event.start.slice(0, 4)))];
@@ -21,7 +22,7 @@ export default function EventsPage() {
         archive: 'Archive', earlier: 'Earlier events', empty: 'No upcoming events in this category.', emptyArchive: 'No earlier events in this category.',
       }}/>
       <p className="mt-8 max-w-(--measure) border-l border-line pl-4 text-muted">
-        Tickets are sold by each venue. To invite Wren to your festival, library or school, see the <SiteLink href="/media-kit/" className="text-link">media kit</SiteLink> or <SiteLink href="/contact/" className="text-link">get in touch</SiteLink>.
+        Tickets are sold by each venue. To invite {business.name} to your festival, library or school, see the <SiteLink href="/media-kit/" className="text-link">media kit</SiteLink> or <SiteLink href="/contact/" className="text-link">get in touch</SiteLink>.
       </p>
     </section>
   </>;

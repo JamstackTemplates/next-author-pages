@@ -1,8 +1,9 @@
 import { PageHead, SectionTitle } from '../../components/page-head';
 import { PraiseLayout } from '../../components/praise-display';
+import { business } from '../../content/business';
 import { pageMetadata } from '../../lib/metadata';
 
-export const metadata = pageMetadata('/praise/', 'Praise', 'Press cuttings, endorsements, awards and shortlists for Wren Calloway’s books.');
+export const metadata = pageMetadata('/praise/', 'Praise', `Press cuttings, endorsements, awards and shortlists for books by ${business.name}.`);
 
 export default function PraisePage() {
   return <>

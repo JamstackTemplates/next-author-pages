@@ -70,8 +70,8 @@ export const books: readonly Book[] = [
     publicationDate: '2024-05-16', publisher: business.publisher, pages: 192,
     logline: 'Twelve essays walked along the Firth of Forth, on work, weather and the things a coast keeps.',
     description: [
-      'Wren Calloway takes the bus to the edge of the Forth and follows the water on foot. A retired pilot shows her where ships used to wait. At low tide, a strandline holds pieces of coal, a child’s shoe and the remains of a fence whose field is now underwater.',
-      'Across twelve walks she returns to the same questions. Who gets paid to stay out in bad weather? Who can afford to move inland? And what does it mean to keep a record of a place that changes while you are writing it?',
+      'The first walk begins with a bus to the edge of the Forth and follows the water on foot. A retired pilot points out where ships used to wait. At low tide, a strandline holds pieces of coal, a child’s shoe and the remains of a fence whose field is now underwater.',
+      'Across twelve walks the same questions recur. Who gets paid to stay out in bad weather? Who can afford to move inland? And what does it mean to keep a record of a place that changes while you are writing it?',
     ],
     formats: [
       { format: 'hardback', priceGBP: 14.99, available: true }, { format: 'paperback', priceGBP: 10.99, available: true },

@@ -74,14 +74,14 @@ export function jacketSvg(book: Book, author: string, id: string) {
       <text x="126" y="41" font-family="Special Elite, monospace" font-size="10.5" letter-spacing="2">${xml(author.toUpperCase())}</text>
       <text font-style="italic" font-size="${fontSize}" letter-spacing="-.5">${titles.map((line, index) => `<tspan x="126" y="${76 + index * fontSize * .94}">${xml(line)}</tspan>`).join('')}</text>
       ${book.subtitle ? `<text x="126" y="137" font-style="italic" font-size="12">${xml(book.subtitle)}</text>` : ''}
-      <text x="126" y="326" font-family="Special Elite, monospace" font-size="8.5" letter-spacing="1.35">${xml(book.publisher.toUpperCase().replace(/ PRESS$/, ''))}</text>
+      ${book.publisher ? `<text x="126" y="326" font-family="Special Elite, monospace" font-size="8.5" letter-spacing="1.35">${xml(book.publisher.toUpperCase().replace(/ PRESS$/, ''))}</text>` : ''}
     </g>
     <rect width="250" height="350" rx="2" fill="url(#${id}-sheen)" pointer-events="none"/>
   </svg>`;
 }
 
 export function portraitSvg(id: string) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line portrait of Wren Calloway writing at a rain-streaked window" style="display:block;width:100%;height:auto">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Line drawing of a writer at a rain-streaked window" style="display:block;width:100%;height:auto">
   <defs><pattern id="${id}-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#39493D"/></pattern></defs>
   <path fill="#E3DDD0" d="M0 0h400v300H0z"/>
   <g fill="none" stroke="#39443C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">

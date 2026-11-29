@@ -7,13 +7,14 @@ import { reviews } from '../content/reviews.ts';
 import { validateBooks, validateDownloads, validateEvents, validateReviews } from '../content/validate.ts';
 import { jacketSvg, portraitSvg } from '../lib/artwork.ts';
 import { resolveSiteConfig } from '../lib/config.mjs';
+import { eventZone } from '../lib/event-time.ts';
 import { readFileSync } from 'node:fs';
 
 const config = resolveSiteConfig(JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8')), process.env);
 const bookIds = validateBooks(books);
 if (!bookIds.has(leadBookId)) throw new Error(`book ${leadBookId}: leadBookId must refer to an existing book`);
 validateReviews(reviews, bookIds);
-validateEvents(events, bookIds, config.timeZone || 'Europe/London');
+validateEvents(events, bookIds, config.timeZone || eventZone);
 validateDownloads(downloads, bookIds);
 
 const publicRoot = new URL('../public/', import.meta.url);

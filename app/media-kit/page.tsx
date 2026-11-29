@@ -1,5 +1,5 @@
 import { business } from '../../content/business';
-import { agent, bios, topics } from '../../content/press';
+import { bios, topics } from '../../content/press';
 import { featuredReviews } from '../../content/reviews';
 import { Divider, Icon } from '../../components/artwork';
 import { Clippings } from '../../components/clippings';
@@ -10,7 +10,7 @@ import { SiteLink } from '../../components/site-link';
 import { pageMetadata } from '../../lib/metadata';
 import { personStructuredData } from '../../lib/structured-data';
 
-export const metadata = pageMetadata('/media-kit/', 'Media kit', 'Biographies, book jackets, a line portrait and press contacts for Wren Calloway.');
+export const metadata = pageMetadata('/media-kit/', 'Media kit', `Biographies, book jackets and press contacts for ${business.name}.`);
 
 export default function MediaKitPage() {
   return <>
@@ -25,11 +25,9 @@ export default function MediaKitPage() {
         <FastFacts><h2 className="text-3xl">Fast facts</h2></FastFacts>
       </div>
       <div className="lg:col-span-8">
-        <SectionTitle mark="paragraph">Biographies</SectionTitle>
+        <SectionTitle mark="paragraph">{bios.length === 1 ? 'Biography' : 'Biographies'}</SectionTitle>
         <div className="mt-6 grid gap-6">
-          <BioSheet heading="Short" text={bios.short}/>
-          <BioSheet heading="Medium" text={bios.medium}/>
-          <BioSheet heading="Long" text={bios.long}/>
+          {bios.map(({ heading, text }) => <BioSheet key={heading} heading={heading} text={text}/>)}
         </div>
       </div>
     </section>
@@ -54,8 +52,8 @@ export default function MediaKitPage() {
     <PressContacts>
       <SectionTitle mark="caret">Press and event enquiries</SectionTitle>
       <div className="mt-5 grid gap-5 sm:grid-cols-3">
-        <div><h3 className="mb-1 text-xl">Publicity</h3><p>{business.publisher}</p><a className="text-link" href={`mailto:${business.email}?subject=Press%20%E2%80%94%20`}>Use “Press — …”</a></div>
-        <div><h3 className="mb-1 text-xl">Rights</h3><p>{agent}</p><a className="text-link" href={`mailto:${business.email}?subject=Rights%20%E2%80%94%20`}>Use “Rights — …”</a></div>
+        <div><h3 className="mb-1 text-xl">Publicity</h3>{business.publisher && <p>{business.publisher}</p>}<a className="text-link" href={`mailto:${business.email}?subject=Press%20%E2%80%94%20`}>Use “Press — …”</a></div>
+        <div><h3 className="mb-1 text-xl">Rights</h3>{business.agent && <p>{business.agent}</p>}<a className="text-link" href={`mailto:${business.email}?subject=Rights%20%E2%80%94%20`}>Use “Rights — …”</a></div>
         <div><h3 className="mb-1 text-xl">Events</h3><p>Readings, panels and workshops</p><a className="text-link" href={`mailto:${business.email}?subject=Event%20%E2%80%94%20`}>Use “Event — …”</a></div>
       </div>
       <div className="my-5"><Divider/></div>

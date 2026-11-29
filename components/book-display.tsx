@@ -52,7 +52,7 @@ export function Bibliography({ books, children }: { books: readonly Book[]; chil
       {books.map(book => <li key={book.id} className="grid gap-4 border-b border-line py-6 md:grid-cols-[1fr_1fr] md:gap-12">
         <div>
           <h3 className="biblio-title font-display text-[clamp(1.45rem,3vw,2.1rem)]"><SiteLink className="text-link" href={bookPath(book.id)}><em>{fullTitle(book)}</em></SiteLink></h3>
-          <p className="mt-2 text-sm text-muted">{bookKinds[book.kind]} · {book.publicationDate.slice(0, 4)} · {book.publisher} · {book.pages} pages</p>
+          <p className="mt-2 text-sm text-muted">{[bookKinds[book.kind], book.publicationDate.slice(0, 4), book.publisher, `${book.pages} pages`].filter(Boolean).join(' · ')}</p>
         </div>
         <Formats book={book}/>
       </li>)}

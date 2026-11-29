@@ -51,7 +51,7 @@ export default async function BookPage({ params }: Props) {
           ? <>Out <time dateTime={book.publicationDate}>{publicationDate(book)}</time> — ask your bookshop to pre-order</>
           : <>Published <time dateTime={book.publicationDate}>{book.publicationDate.slice(0, 4)}</time></>}</p>
       </div>
-      <p className="my-4 text-sm text-muted">{book.publisher} · {book.pages} pages</p>
+      <p className="my-4 text-sm text-muted">{book.publisher && `${book.publisher} · `}{book.pages} pages</p>
       <Formats book={book}/>
       <div className="mt-4">
         {book.retailers?.length ? <ul className="flex flex-wrap gap-4">{book.retailers.map(retailer => <li key={retailer.url}><a href={retailer.url} className="text-link">{retailer.label}</a></li>)}</ul>

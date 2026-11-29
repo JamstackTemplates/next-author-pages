@@ -27,7 +27,7 @@ export function validateBooks(books: readonly Book[], asOf?: string) {
   const ids = uniqueIds(books, 'book');
   for (const book of books) {
     const item = `book ${book.id}`;
-    requiredFields(item, { title: book.title, publisher: book.publisher, logline: book.logline });
+    requiredFields(item, { title: book.title, logline: book.logline });
     requireValue(Object.hasOwn(bookKinds, book.kind), item, 'invalid kind');
     requireValue(['published', 'forthcoming'].includes(book.status), item, 'invalid status');
     requireValue(isCalendarDate(book.publicationDate), item, 'publicationDate must be a valid YYYY-MM-DD date');

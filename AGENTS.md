@@ -23,8 +23,8 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Set the public name,
+description and event time zone in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -75,7 +75,10 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## Author website ownership
 
-Route copy lives in each `app/**/page.tsx`. `content/books.ts` owns book IDs, editions and the
+Route copy lives in each `app/**/page.tsx`. `content/business.ts` holds the Jamstacks setup literals
+for the homepage headline and introduction, email, location, occupation, publisher and agent.
+Refresh the setup review hashes after changing a bound literal or another reviewed file.
+`content/books.ts` owns book IDs, editions and the
 featured-book selection. `content/events.ts` owns local event times and book references.
 `content/reviews.ts` owns clippings and featured flags. `content/press.ts` owns bios and media-kit
 records. `lib/artwork.ts` shares the jacket and portrait SVGs with `scripts/media-kit.mjs`, which
