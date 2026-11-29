@@ -1,0 +1,15 @@
+{
+  "domain": "ines-marlowe-studio.example",
+  "values": {
+    "name": "Inés Marlowe",
+    "description": "Inés Marlowe writes about migration, memory and the lives we inherit. Find fiction, essays, and upcoming readings.",
+    "timeZone": "America/Toronto",
+    "headline": "Río & Rain. Listen.",
+    "introduction": "A vanished railway, a suitcase of letters and two strangers cross paths in a city where winter redraws the map.",
+    "email": "letters@ines-marlowe-studio.example",
+    "location": "Montréal, Canada",
+    "jobTitle": "Fiction writer & poet",
+    "publisher": "North Window Press",
+    "agent": ""
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Author name",
+        "maxLength": 80,
+        "ui": {
+          "autocomplete": "name"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Site description",
+        "maxLength": 220,
+        "description": "A short description for search results, social previews and the initial author biography.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Event time zone",
+        "maxLength": 80,
+        "description": "Used for the local times shown on the events page. If cleared, events use UTC.",
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "A book title or a short headline for your home page."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 350,
+        "description": "The opening paragraph beneath the headline.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "location": {
+        "type": "string",
+        "title": "Author location",
+        "maxLength": 100,
+        "ui": {
+          "placeholder": "City, country"
+        }
+      },
+      "jobTitle": {
+        "type": "string",
+        "title": "Occupation",
+        "maxLength": 80,
+        "ui": {
+          "placeholder": "Novelist and essayist"
+        }
+      },
+      "publisher": {
+        "type": "string",
+        "title": "Publisher",
+        "maxLength": 100,
+        "description": "Used for publicity and as the shared publisher of the example books."
+      },
+      "agent": {
+        "type": "string",
+        "title": "Literary agent",
+        "maxLength": 120,
+        "ui": {
+          "placeholder": "Agent name, agency"
+        }
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ]
+  },
+  "files": {
+    "components/site-footer.tsx": "63a54ff4a3ccdef02c01a30a6246c6877c4f84ec5dbb6d51d0d23dd8d33dc761",
+    "content/business.ts": "9f2a3680b81e2b4b5a154b463c93a98ddec19c74ddea5bdf192aec08ed9fcf45",
+    "content/press.ts": "e3ec0fc65af0f801543415ae683a9da47355e399879014e010941051ae612eed",
+    "site.config.json": "d006e0bd8c97761b76d4e5074f11a11a5ba29fbd1ee59b5b0be073d2793571ae"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"The Salt Orchard\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"A storm takes the sea wall, an orchard survives, and a mother and daughter have one winter to graft what is left.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"letters@next-author-pages.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "location": {
+      "file": "content/business.ts",
+      "find": "\"Edinburgh, Scotland\"",
+      "format": "tsValue"
+    },
+    "jobTitle": {
+      "file": "content/business.ts",
+      "find": "\"Novelist and essayist\"",
+      "format": "tsValue"
+    },
+    "publisher": {
+      "file": "content/business.ts",
+      "find": "\"Lantern Row Press\"",
+      "format": "tsValue"
+    },
+    "agent": {
+      "file": "content/business.ts",
+      "find": "\"Imogen Hartley, Harrow & Finch Literary\"",
+      "format": "tsValue"
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name",
+        "headline",
+        "location",
+        "publisher"
+      ],
+      "file": "content/business.ts",
+      "find": "export const useDemoArtwork: boolean = true;",
+      "replace": "export const useDemoArtwork: boolean = false;"
+    },
+    {
+      "whenChanged": [
+        "headline",
+        "name"
+      ],
+      "file": "content/business.ts",
+      "find": "\"A storm takes the sea wall, an orchard survives, and a mother and daughter have one winter to graft what is left.\"",
+      "format": "tsValue",
+      "fromField": "description"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "description",
+        "location",
+        "jobTitle"
+      ],
+      "file": "content/press.ts",
+      "find": "{\n  short: 'Wren Calloway is a Scottish novelist and essayist based in Edinburgh. Her books include The Lighthouse Almanac, shortlisted for the Firth Prize for Fiction, and On Tidelines, a collection of essays walked along the Forth. Her fourth book, The Salt Orchard, follows a mother and daughter through a winter after a storm.',\n  medium: 'Wren Calloway was born in Kirkcaldy in 1984 and lives in Edinburgh. She worked in an orchard and on the sub-editing desk of a regional newspaper before publishing Small Hours in Leith, which won the Saltire Shore Debut Award. Her novel The Lighthouse Almanac was shortlisted for the Firth Prize for Fiction and named Northlight Book of the Year. For On Tidelines, her collection of twelve essays, she walked the shores of the Firth of Forth, from the old coal harbours to the sand at the river mouth. Her fourth book, The Salt Orchard, follows a mother and daughter through the winter after a storm breaches the sea wall at Elie. She writes about work, weather and the things people keep.',\n  long: 'Wren Calloway was born in Kirkcaldy in 1984 and lives in Edinburgh. Before turning to fiction she worked in an orchard and as a sub-editor at a regional newspaper, two jobs that taught her to pay attention to what can be done with a pair of hands and what has to wait until morning.\\n\\nHer first book, Small Hours in Leith, takes place during the hours between the last orders and the first bus. It won the Saltire Shore Debut Award. Her novel The Lighthouse Almanac, about a woman reading her father’s weather records, was shortlisted for the Firth Prize for Fiction and named Northlight Book of the Year. In On Tidelines she walked twelve stretches of the Firth of Forth, recording conversations and returning to the same places at different states of the tide.\\n\\nHer fourth book, The Salt Orchard, follows a mother and daughter through a winter spent trying to save an orchard after a storm takes the sea wall at Elie. Calloway’s fiction and essays share an interest in weather, ordinary work and the point at which a private record becomes part of a place’s history. She gives readings and leads workshops on writing from observation, including how to make sense of a well-kept notebook when the original occasion has long since passed.',\n}",
+      "replace": "{}"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "location",
+        "jobTitle"
+      ],
+      "file": "content/press.ts",
+      "find": "[\n  { label: 'Born', value: 'Kirkcaldy, 1984' },\n  { label: 'Previously', value: 'Orchard hand, then sub-editor at a regional paper' },\n]",
+      "replace": "[]"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " <span className=\"inline-block\">Sample site — all names invented.</span>",
+      "replace": ""
+    }
+  ]
+}
